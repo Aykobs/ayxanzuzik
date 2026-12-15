@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('am_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<title id="pgTitle">Gizlilik — AykhaannMusic</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tpWrap{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+  .tpHead{display:flex;align-items:center;gap:10px;margin:8px 0 18px}
+  .tpBack{display:inline-flex;align-items:center;gap:6px;font:600 13px Poppins;padding:8px 14px;background:none;color:var(--mut);box-shadow:var(--in);border-radius:12px}
+  .tpBack i{font-style:normal}
+  .tpTitle{font:700 20px Poppins}
+  .tpTitle b{color:var(--red)}
+  .card{background:var(--in);box-shadow:var(--out);border-radius:22px;padding:20px 18px}
+  html[data-theme=dark] .card{background:rgba(0,0,0,.25)}
+  .card + .card{margin-top:16px}
+  .card h3{font:600 15px Poppins;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .card .lead{font:500 13px Poppins;color:var(--mut);margin:0 0 14px}
+  .rules{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .rules li{display:flex;gap:10px;font:500 13px/1.5 Poppins;align-items:flex-start}
+  .rules li .r{flex:none;width:24px;height:24px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px}
+  .rules li .r.ok{background:#2f855a}
+  .tpFoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .tpFoot a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;font:600 13px Poppins;box-shadow:var(--out);border-radius:14px}
+  .tpFoot a.plain{background:none;box-shadow:var(--in)}
+  .flagRow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .flagBtn{padding:6px 10px;font:500 12px Poppins;background:none;color:var(--mut);box-shadow:var(--in);border-radius:10px}
+  .flagBtn.on{color:var(--txt);box-shadow:var(--out)}
+</style>
+</head>
+<body>
+<div class="tpWrap">
+  <div class="tpHead">
+    <a class="tpBack" id="backBtn" href="index.html"><i>←</i> <span id="backTxt">Siteye Dön</span></a>
+    <div class="tpTitle" id="pageTitle"></div>
+  </div>
+  <div class="flagRow" id="flagRow"></div>
+
+  <div class="card">
+    <h3>🔐 <span data-k="msgPrivacyTitle">Mesaj Gizliliği ve Davranış Kuralları</span></h3>
+    <p class="lead" data-k="rulesLead">Bu kurallar zorunludur; kuralı çiğnemek hesabının uyarı ya da kapatılmasıyla sonuçlanır.</p>
+    <ul class="rules">
+      <li data-k="r1"></li><li data-k="r2"></li><li data-k="r3"></li><li data-k="r4"></li>
+      <li data-k="r5"></li><li data-k="r6"></li><li data-k="r7"></li><li data-k="r8"></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🛡️ <span data-k="privacyPageTitle">Gizlilik Politikası</span></h3>
+    <p class="lead" data-k="v1"></p>
+    <ul class="rules">
+      <li data-k="v2"></li><li data-k="v3"></li><li data-k="v4"></li><li data-k="v5"></li>
+      <li data-k="v6"></li><li data-k="v7"></li><li data-k="v8"></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>📖 <span data-k="faqTitle">Sık sorular</span></h3>
+    <ul class="rules" style="margin-top:4px">
+      <li data-k="p6"></li><li data-k="p7"></li>
+    </ul>
+  </div>
+
+  <div class="tpFoot">
+    <a class="plain" href="index.html"><i>←</i> <span data-k="backToSite">Siteye Dön</span></a>
+    <a href="terms.html"><span data-k="termsPageTitle">Kullanım Şartları</span> →</a>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script>
+(function(){
+  const row = document.getElementById('flagRow');
+  const R = k => { const v = tuik(k); if (v !== k) return v; const w = tx(k); return w !== k ? w : k; };
+  function fill(){
+    document.querySelectorAll('[data-k]').forEach(el=>{
+      const text = R(el.dataset.k);
+      if (el.tagName === 'LI') {
+        const isV = el.dataset.k.charAt(0) === 'v';
+        if (el.querySelector('.r')) el.querySelector('.txt').textContent = text;
+        else el.innerHTML = '<span class="r' + (isV ? ' ok' : '') + '">' + (isV ? '✓' : el.dataset.k.slice(1)) + '</span><span class="txt">' + text + '</span>';
+      } else el.textContent = text;
+    });
+    document.getElementById('pageTitle').textContent = tx('privacyPageTitle');
+    document.getElementById('backTxt').textContent = tx('backToSite');
+    document.title = tx('privacyPageTitle') + ' — AykhaannMusic';
+    row.querySelectorAll('.flagBtn').forEach(b=>b.classList.toggle('on', b.dataset.code===lang));
+  }
+  Object.keys(LANGS).forEach(code=>{
+    const b = document.createElement('button');
+    b.className = 'flagBtn' + (code===lang ? ' on' : '');
+    b.dataset.code = code;
+    b.textContent = LANGS[code].flag + ' ' + LANGS[code].name;
+    b.onclick = ()=>{ lang = code; localStorage.setItem('am_lang', code); fill(); };
+    row.appendChild(b);
+  });
+  fill();
+})();
+</script>
+</body>
+</html>

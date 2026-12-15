@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('am_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<title id="pgTitle">Kullanım Şartları — AykhaannMusic</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tpWrap{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+  .tpHead{display:flex;align-items:center;gap:10px;margin:8px 0 18px}
+  .tpBack{display:inline-flex;align-items:center;gap:6px;font:600 13px Poppins;padding:8px 14px;background:none;color:var(--mut);box-shadow:var(--in);border-radius:12px}
+  .tpBack i{font-style:normal}
+  .tpTitle{font:700 20px Poppins}
+  .tpTitle b{color:var(--red)}
+  .devTabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .devTab{flex:1;min-width:120px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;background:none;color:var(--mut);box-shadow:var(--in);border-radius:16px;font:500 13px Poppins}
+  .devTab .di{font-size:26px;line-height:1}
+  .devTab.on{color:var(--txt);box-shadow:var(--out);background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.05))}
+  html[data-theme=dark] .devTab.on{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.08))}
+  .devPane{display:none}
+  .devPane.on{display:block}
+  .card{background:var(--in);box-shadow:var(--out);border-radius:22px;padding:20px 18px}
+  html[data-theme=dark] .card{background:rgba(0,0,0,.25)}
+  .card + .card{margin-top:16px}
+  .card h3{font:600 15px Poppins;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .card .lead{font:500 13px Poppins;color:var(--mut);margin:0 0 14px}
+  .mockRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+  .mock{border-radius:18px;overflow:hidden;box-shadow:var(--out);background:rgba(0,0,0,.03);display:flex;flex-direction:column}
+  html[data-theme=dark] .mock{background:rgba(0,0,0,.2)}
+  .mbar{height:22px;background:rgba(0,0,0,.05);display:flex;align-items:center;padding:0 8px;gap:4px}
+  html[data-theme=dark] .mbar{background:rgba(255,255,255,.06)}
+  .mbar .dot{width:7px;height:7px;border-radius:50%;background:var(--mut);opacity:.5}
+  .mscreen{padding:12px}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mtile{border-radius:10px;aspect-ratio:1;background:linear-gradient(135deg,#ffb3c1,#a0111f);box-shadow:var(--in)}
+  .mtile.t2{background:linear-gradient(135deg,#bfe3ff,#2b6cb0)}
+  .mtile.t3{background:linear-gradient(135deg,#d7c4ff,#6b46c1)}
+  .mtile.t4{background:linear-gradient(135deg,#ffe9a8,#b7791f)}
+  .mchip{display:inline-block;padding:3px 10px;border-radius:999px;font:600 11px Poppins;background:rgba(0,0,0,.06);color:var(--txt);box-shadow:var(--in)}
+  html[data-theme=dark] .mchip{background:rgba(255,255,255,.1)}
+  .mchips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+  .mlist{display:flex;flex-direction:column;gap:8px}
+  .mitem{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;background:rgba(0,0,0,.04);box-shadow:var(--in)}
+  html[data-theme=dark] .mitem{background:rgba(255,255,255,.05)}
+  .mitem .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--red);color:#fff;font-size:13px}
+  .mitem .tx1{font:600 12px Poppins}
+  .mitem .tx2{font:400 11px Poppins;color:var(--mut)}
+  .mpbar{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px;border-radius:12px;background:rgba(0,0,0,.05)}
+  html[data-theme=dark] .mpbar{background:rgba(255,255,255,.07)}
+  .mpdot{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#ffb3c1,#a0111f)}
+  .mplines{flex:1}
+  .mplines .l1{height:8px;width:60%;background:var(--mut);opacity:.4;border-radius:4px}
+  .mplines .l2{height:6px;width:40%;background:var(--mut);opacity:.3;border-radius:4px;margin-top:4px}
+  .mpbtns{display:flex;gap:8px}
+  .mpbtn{width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.08);display:grid;place-items:center;color:var(--txt);font-size:12px}
+  html[data-theme=dark] .mpbtn{background:rgba(255,255,255,.12)}
+  .mpbtn.main{background:var(--red);color:#fff}
+  /* device frames */
+  .frameRow{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:16px}
+  .frame{border-radius:26px;overflow:hidden;box-shadow:var(--out),0 10px 30px rgba(0,0,0,.12);background:var(--in);position:relative}
+  html[data-theme=dark] .frame{background:rgba(0,0,0,.35)}
+  .frame .fnotch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:44%;height:16px;background:var(--in);border-radius:0 0 12px 12px}
+  .frame .fhome{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:40%;height:12px;background:var(--in)}
+  .frame .fhome::after{content:'';display:block;width:22%;height:4px;background:var(--mut);opacity:.4;border-radius:999px;margin:3px auto 0}
+  .fPhone{width:190px;height:380px}
+  .fPhone .fscr{height:100%;display:flex;flex-direction:column}
+  .fPhone .ftabs{margin-top:auto;display:flex;justify-content:space-around;padding:8px 6px 22px;background:var(--in)}
+  html[data-theme=dark] .fPhone .ftabs{background:rgba(0,0,0,.35)}
+  .fPhone .ftab{text-align:center;font:500 9px Poppins;color:var(--mut)}
+  .fPhone .ftab .f{display:block;width:24px;height:24px;margin:0 auto 3px;border-radius:8px;background:rgba(0,0,0,.06)}
+  html[data-theme=dark] .fPhone .ftab .f{background:rgba(255,255,255,.1)}
+  .fPhone .ftab.on .f{background:var(--red)}
+  .fPhone .fhead{display:flex;align-items:center;gap:6px;padding:20px 10px 6px}
+  .fPhone .fhead .fl{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#ffb3c1,#a0111f)}
+  .fPhone .fhead .fsearch{flex:1;height:22px;border-radius:999px;background:rgba(0,0,0,.06)}
+  html[data-theme=dark] .fPhone .fhead .fsearch{background:rgba(255,255,255,.1)}
+  .fPhone .fbody{flex:1;padding:8px;overflow:hidden}
+  .fPhone .fchips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+  .fPhone .fchips span{font:600 8px Poppins;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.07);color:var(--txt)}
+  .fPhone .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .fPhone .fg{aspect-ratio:1;border-radius:8px}
+  .fTablet{width:340px;height:280px;padding:12px}
+  .fTablet .ftop{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .fTablet .ftop .tl{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#ffb3c1,#a0111f)}
+  .fTablet .ftop .tsearch{flex:1;height:26px;border-radius:999px;background:rgba(0,0,0,.06)}
+  html[data-theme=dark] .fTablet .ftop .tsearch{background:rgba(255,255,255,.1)}
+  .fTablet .trbody{display:flex;gap:10px}
+  .fTablet .trrail{display:flex;flex-direction:column;gap:8px;padding:6px}
+  .fTablet .trbtn{width:34px;height:34px;border-radius:10px;background:rgba(0,0,0,.05);box-shadow:var(--in);display:grid;place-items:center;font-size:14px}
+  html[data-theme=dark] .trbtn{background:rgba(255,255,255,.06)}
+  .fTablet .trmain{flex:1}
+  .fTablet .tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .fTablet .tg{aspect-ratio:4/3;border-radius:10px}
+  .fDesk{width:100%;max-width:560px;border-radius:14px}
+  .fDesk .durl{height:26px;background:rgba(0,0,0,.04);display:flex;align-items:center;padding:0 10px;gap:6px;margin-bottom:8px}
+  html[data-theme=dark] .fDesk .durl{background:rgba(255,255,255,.05)}
+  .fDesk .durl .dchip{font:500 10px Poppins;color:var(--mut);background:rgba(0,0,0,.05);padding:2px 10px;border-radius:999px}
+  html[data-theme=dark] .durl .dchip{background:rgba(255,255,255,.1)}
+  .fDesk .dbody{display:flex;gap:10px}
+  .fDesk .drail{display:flex;flex-direction:column;gap:8px;width:44px}
+  .fDesk .dgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fDesk .dg{aspect-ratio:16/10;border-radius:10px}
+  .fDesk .dplayer{margin-top:10px}
+  .cap{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(0,0,0,.03);margin-bottom:8px}
+  html[data-theme=dark] .cap{background:rgba(255,255,255,.04)}
+  .cap .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:700 12px Poppins;display:grid;place-items:center}
+  .cap p{margin:0;font:500 12.5px/1.5 Poppins}
+  .cap p b{font-weight:700}
+  .rules{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .rules li{display:flex;gap:10px;font:500 13px/1.5 Poppins;align-items:flex-start}
+  .rules li .r{flex:none;width:24px;height:24px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px}
+  .tpFoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .tpFoot a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;font:600 13px Poppins;box-shadow:var(--out);border-radius:14px}
+  .tpFoot a.plain{background:none;box-shadow:var(--in)}
+  .flagRow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .flagBtn{padding:6px 10px;font:500 12px Poppins;background:none;color:var(--mut);box-shadow:var(--in);border-radius:10px}
+  .flagBtn.on{color:var(--txt);box-shadow:var(--out)}
+</style>
+</head>
+<body>
+<div class="tpWrap">
+  <div class="tpHead">
+    <a class="tpBack" id="backBtn" href="index.html"><i>←</i> <span id="backTxt">Siteye Dön</span></a>
+    <div class="tpTitle" id="pageTitle"></div>
+  </div>
+  <div class="flagRow" id="flagRow"></div>
+
+  <div class="devTabs" id="devTabs">
+    <button class="devTab on" data-dev="phone"><span class="di">📱</span><span data-k="devPhone">Telefon</span></button>
+    <button class="devTab" data-dev="tablet"><span class="di">⌨️</span><span data-k="devTablet">Tablet</span></button>
+    <button class="devTab" data-dev="computer"><span class="di">🖥️</span><span data-k="devComputer">Bilgisayar</span></button>
+  </div>
+
+  <section class="devPane on" id="pane-phone">
+    <div class="card">
+      <h3>📱 <span data-k="devPhone">Telefon</span></h3>
+      <p class="lead" data-k="howUseTitle">Sitenin kısımları nasıl kullanılır?</p>
+      <div class="frameRow">
+        <div class="frame fPhone">
+          <div class="fnotch"></div>
+          <div class="fscr">
+            <div class="fhead"><span class="fl"></span><span class="fsearch"></span><span style="font-size:12px">🔔</span></div>
+            <div class="fbody">
+              <div class="fchips"><span>Tümü</span><span>Pop</span><span>Rock</span><span>Jazz</span></div>
+              <div class="fgrid">
+                <div class="fg" style="background:linear-gradient(135deg,#ffb3c1,#a0111f)"></div>
+                <div class="fg" style="background:linear-gradient(135deg,#bfe3ff,#2b6cb0)"></div>
+                <div class="fg" style="background:linear-gradient(135deg,#d7c4ff,#6b46c1)"></div>
+                <div class="fg" style="background:linear-gradient(135deg,#ffe9a8,#b7791f)"></div>
+              </div>
+            </div>
+            <div class="ftabs">
+              <span class="ftab on"><span class="f"></span>Ana</span>
+              <span class="ftab"><span class="f"></span>Ara</span>
+              <span class="ftab"><span class="f"></span>Yükle</span>
+              <span class="ftab"><span class="f"></span>Sohbet</span>
+              <span class="ftab"><span class="f"></span>Profil</span>
+            </div>
+          </div>
+          <div class="fhome"></div>
+        </div>
+      </div>
+      <div class="cap"><span class="num">1</span><p data-k="t1a"></p></div>
+      <div class="cap"><span class="num">2</span><p data-k="t2a"></p></div>
+      <div class="cap"><span class="num">3</span><p data-k="t3a"></p></div>
+      <div class="cap"><span class="num">4</span><p data-k="t4a"></p></div>
+      <div class="cap"><span class="num">5</span><p data-k="t5a"></p></div>
+      <div class="cap"><span class="num">6</span><p data-k="t6a"></p></div>
+      <div class="cap"><span class="num">7</span><p data-k="t7a"></p></div>
+      <div class="cap"><span class="num">8</span><p data-k="t8a"></p></div>
+      <div class="cap"><span class="num">9</span><p data-k="d11"></p></div>
+    </div>
+  </section>
+
+  <section class="devPane" id="pane-tablet">
+    <div class="card">
+      <h3>⌨️ <span data-k="devTablet">Tablet</span></h3>
+      <p class="lead" data-k="howUseTitle">Sitenin kısımları nasıl kullanılır?</p>
+      <div class="frameRow">
+        <div class="frame fTablet">
+          <div class="ftop"><span class="tl"></span><span class="tsearch"></span><span style="font-size:14px">🔔</span></div>
+          <div class="trbody">
+            <div class="trrail">
+              <div class="trbtn">👥</div>
+              <div class="trbtn">✓</div>
+              <div class="trbtn">🔍</div>
+              <div class="trbtn">🔖</div>
+              <div class="trbtn">▦</div>
+            </div>
+            <div class="trmain">
+              <div class="fchips" style="margin:0 0 8px;display:flex;gap:5px;flex-wrap:wrap"><span class="mchip">Tümü</span><span class="mchip">Pop</span><span class="mchip">Rock</span></div>
+              <div class="tgrid">
+                <div class="tg" style="background:linear-gradient(135deg,#ffb3c1,#a0111f)"></div>
+                <div class="tg" style="background:linear-gradient(135deg,#bfe3ff,#2b6cb0)"></div>
+                <div class="tg" style="background:linear-gradient(135deg,#d7c4ff,#6b46c1)"></div>
+                <div class="tg" style="background:linear-gradient(135deg,#ffe9a8,#b7791f)"></div>
+                <div class="tg" style="background:linear-gradient(135deg,#c5f2e0,#2f855a)"></div>
+                <div class="tg" style="background:linear-gradient(135deg,#f5c2e0,#97266d)"></div>
+              </div>
+              <div class="mpbar"><span class="mpdot"></span><div class="mplines"><div class="l1"></div><div class="l2"></div></div><div class="mpbtns"><span class="mpbtn">⏮</span><span class="mpbtn main">▶</span><span class="mpbtn">⏭</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><span class="num">1</span><p data-k="d1"></p></div>
+      <div class="cap"><span class="num">2</span><p data-k="d2"></p></div>
+      <div class="cap"><span class="num">3</span><p data-k="d3"></p></div>
+      <div class="cap"><span class="num">4</span><p data-k="d4"></p></div>
+      <div class="cap"><span class="num">5</span><p data-k="d5"></p></div>
+      <div class="cap"><span class="num">6</span><p data-k="d6"></p></div>
+      <div class="cap"><span class="num">7</span><p data-k="d7"></p></div>
+      <div class="cap"><span class="num">8</span><p data-k="d8"></p></div>
+      <div class="cap"><span class="num">9</span><p data-k="d9"></p></div>
+      <div class="cap"><span class="num">10</span><p data-k="d10"></p></div>
+    </div>
+  </section>
+
+  <section class="devPane" id="pane-computer">
+    <div class="card">
+      <h3>🖥️ <span data-k="devComputer">Bilgisayar</span></h3>
+      <p class="lead" data-k="howUseTitle">Sitenin kısımları nasıl kullanılır?</p>
+      <div class="frameRow">
+        <div class="frame fDesk">
+          <div class="durl"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--mut);opacity:.5"></span><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--mut);opacity:.5"></span><span class="dchip">aykhaannmusic.com</span></div>
+          <div class="dbody">
+            <div class="drail">
+              <div class="trbtn" style="width:34px;height:34px">👥</div>
+              <div class="trbtn" style="width:34px;height:34px">✓</div>
+              <div class="trbtn" style="width:34px;height:34px">🔍</div>
+              <div class="trbtn" style="width:34px;height:34px">🔖</div>
+            </div>
+            <div style="flex:1">
+              <div class="fchips" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px"><span class="mchip">Tümü</span><span class="mchip">Pop</span><span class="mchip">Rock</span><span class="mchip">Jazz</span><span class="mchip">Klasik</span></div>
+              <div class="dgrid">
+                <div class="dg" style="background:linear-gradient(135deg,#ffb3c1,#a0111f)"></div>
+                <div class="dg" style="background:linear-gradient(135deg,#bfe3ff,#2b6cb0)"></div>
+                <div class="dg" style="background:linear-gradient(135deg,#d7c4ff,#6b46c1)"></div>
+                <div class="dg" style="background:linear-gradient(135deg,#ffe9a8,#b7791f)"></div>
+              </div>
+              <div class="dplayer mpbar"><span class="mpdot"></span><div class="mplines"><div class="l1"></div><div class="l2"></div></div><div class="mpbtns"><span class="mpbtn">⏮</span><span class="mpbtn main">▶</span><span class="mpbtn">⏭</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><span class="num">1</span><p data-k="d1"></p></div>
+      <div class="cap"><span class="num">2</span><p data-k="d2"></p></div>
+      <div class="cap"><span class="num">3</span><p data-k="d3"></p></div>
+      <div class="cap"><span class="num">4</span><p data-k="d4"></p></div>
+      <div class="cap"><span class="num">5</span><p data-k="d5"></p></div>
+      <div class="cap"><span class="num">6</span><p data-k="d6"></p></div>
+      <div class="cap"><span class="num">7</span><p data-k="d7"></p></div>
+      <div class="cap"><span class="num">8</span><p data-k="d8"></p></div>
+      <div class="cap"><span class="num">9</span><p data-k="d9"></p></div>
+      <div class="cap"><span class="num">10</span><p data-k="d10"></p></div>
+    </div>
+  </section>
+
+  <div class="card" style="margin-top:16px">
+    <h3>🔐 <span data-k="msgPrivacyTitle">Mesaj Gizliliği ve Davranış Kuralları</span></h3>
+    <p class="lead" data-k="rulesLead">Bu kurallar zorunludur; kuralı çiğnemek hesabının uyarı ya da kapatılmasıyla sonuçlanır.</p>
+    <ul class="rules">
+      <li data-k="r1"></li><li data-k="r2"></li><li data-k="r3"></li><li data-k="r4"></li>
+      <li data-k="r5"></li><li data-k="r6"></li><li data-k="r7"></li><li data-k="r8"></li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>📖 <span data-k="faqTitle">Sık sorular</span></h3>
+    <div class="cap" style="margin-top:8px"><span class="num">S</span><p data-k="p2"></p></div>
+    <div class="cap"><span class="num">S</span><p data-k="p6"></p></div>
+    <div class="cap"><span class="num">S</span><p data-k="p7"></p></div>
+    <div class="cap"><span class="num">S</span><p data-k="p8"></p></div>
+  </div>
+
+  <div class="tpFoot">
+    <a class="plain" href="index.html"><i>←</i> <span data-k="backToSite">Siteye Dön</span></a>
+    <a href="privacy.html"><span data-k="privacyPageTitle">Gizlilik Politikası</span> →</a>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script>
+(function(){
+  const row = document.getElementById('flagRow');
+  const R = k => { const v = tuik(k); if (v !== k) return v; const w = tx(k); return w !== k ? w : k; };
+  function fill(){
+    document.querySelectorAll('[data-k]').forEach(el=>{ el.textContent = R(el.dataset.k); });
+    document.getElementById('pageTitle').textContent = tx('termsPageTitle');
+    document.getElementById('backTxt').textContent = tx('backToSite');
+    document.title = tx('termsPageTitle') + ' — AykhaannMusic';
+    row.querySelectorAll('.flagBtn').forEach(b=>b.classList.toggle('on', b.dataset.code===lang));
+  }
+  Object.keys(LANGS).forEach(code=>{
+    const b = document.createElement('button');
+    b.className = 'flagBtn' + (code===lang ? ' on' : '');
+    b.dataset.code = code;
+    b.textContent = LANGS[code].flag + ' ' + LANGS[code].name;
+    b.onclick = ()=>{ lang = code; localStorage.setItem('am_lang', code); fill(); };
+    row.appendChild(b);
+  });
+  fill();
+  document.getElementById('devTabs').addEventListener('click', e=>{
+    const b = e.target.closest('.devTab'); if(!b) return;
+    document.querySelectorAll('.devTab').forEach(x=>x.classList.toggle('on', x===b));
+    document.querySelectorAll('.devPane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+b.dataset.dev));
+  });
+})();
+</script>
+</body>
+</html>

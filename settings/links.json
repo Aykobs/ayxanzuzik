@@ -1,0 +1,39 @@
+{
+  "baglantilar": [
+    {
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@kick_aykhaann",
+      "label": "TikTok"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/aykhandi/",
+      "label": "Instagram"
+    },
+    {
+      "platform": "youtube",
+      "url": "https://youtube.com/@aykhaann",
+      "label": "YouTube"
+    },
+    {
+      "platform": "twitter",
+      "url": "https://twitter.com/kick_aykhaann",
+      "label": "Twitter/X"
+    },
+    {
+      "platform": "facebook",
+      "url": "https://www.facebook.com/aykhaannmusic",
+      "label": "Facebook"
+    },
+    {
+      "platform": "kick",
+      "url": "https://kick.com/aykhaann",
+      "label": "Kick"
+    },
+    {
+      "platform": "other",
+      "url": "https://aykhaannmusic.com",
+      "label": "Diğer"
+    }
+  ]
+}

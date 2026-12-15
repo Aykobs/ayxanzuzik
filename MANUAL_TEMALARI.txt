@@ -1,0 +1,8 @@
+AYKHAANNMUSIC — MANUAL ARAYÜZ TEMALARI
+
+• Sayt standart olaraq əvvəlki normal dizaynla açılır.
+• Avtomatik tarix/bayram dəyişmə mexanizmi yoxdur.
+• Ayarlar > Arayüz Temaları bölməsində 11 ölkənin önizləməsi var.
+• Ölkəni və bayramı seçib tətbiq etdikdə seçim həmin brauzerdə yadda qalır.
+• Normal görünüş düyməsi seçimi silir və əvvəlki görünüşə qaytarır.
+• Bayram tarixləri istifadəçinin təqdim etdiyi siyahıdakı kimi göstərilir; tarixlər avtomatik hesablanmır.

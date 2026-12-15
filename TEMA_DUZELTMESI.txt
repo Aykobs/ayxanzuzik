@@ -1,0 +1,9 @@
+AYKHAANNMUSIC — TAM BAYRAM ARAYÜZÜ
+
+11 ölkə üçün tam enli bayram bannerləri və ölkəyə uyğun rəngli interfeys aktivdir. Tema seçimi ana səhifənin yuxarısında göstərilir; fon, başlıq, menyular, musiqi kartları, yan panel və pleyer ölkənin vurğu rənginə uyğunlaşır. Seçim brauzerdə yadda saxlanır. Normal görünüş düyməsi bütün tema dəyişikliklərini geri qaytarır.
+
+Ölkələr: Türkiye, Azərbaycan, United Kingdom, Россия, Deutschland, Pakistan, 中国, Polska, Brasil, Argentina, España.
+
+Başlatma: Node.js 18 və ya daha yeni versiya quraşdırıldıqdan sonra bu qovluqda `node server.js` işlədin. Varsayılan ünvan: http://localhost:3000
+
+Mövcud musiqilər, yükləmələr, istifadəçi məlumatları və sayt adı saxlanılıb; istifadəçinin musiqi adları avtomatik dəyişdirilmir.

@@ -1,0 +1,55 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AykhaannMusic - Popüler Müzikler</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+      function getPopularGenres() {
+        const stats = {};
+        // Simulate popularity based on existing track stats
+        const tracks = [
+          {id:'1413106be2df', genre:'Phonk', plays:250},
+          {id:'b9f114127ecb', genre:'Phonk', plays:300},
+          {id:'i_1707443910', genre:'Pop', plays:180},
+          {id:'i_1724756442', genre:'Phonk', plays:220},
+          {id:'i_1637612979', genre:'Türkçe Pop', plays:150},
+          {id:'i_1622889819', genre:'Pop', plays:120},
+          {id:'i_1440650203', genre:'Phonk', plays:100},
+          {id:'i_1567594417', genre:'Pop', plays:70},
+          {id:'i_1653649875', genre:'Türkçe Pop', plays:80},
+          {id:'i_1701838327', genre:'Pop', plays:70}
+        ];
+        tracks.forEach(t => stats[t.genre] = (stats[t.genre] || 0) + t.plays);
+        return Object.entries(stats).sort((a,b) => b[1]-a[1]).slice(0,5);
+      }
+      function buildGenreSlider() {
+        const genres = getPopularGenres();
+        const slider = mk('div', null, 'genreslider');
+        const title = mk('h3', 'Popüler Kategoriler');
+        slider.append(title);
+        genres.forEach(g => {
+          const item = mk('div', null, 'genitem');
+          item.append(mk('span', g[0], 'genrename'));
+          item.append(mk('span', `${g[1]}`, 'gencount'));
+          slider.append(item);
+        });
+        return slider;
+      }
+      const home = $('#home');
+      const hero = mk('div', null, 'hero');
+      hero.append(buildGenreSlider());
+      home.append(hero);
+    }
+    buildGenreSlider();
+  </script>
+</head>
+<body>
+  <div id="home">
+    <div id="chips" class="chips"></div>
+    <h2 class="sec">Popüler müzikler</h2>
+    <div id="note" class="note"></div>
+    <div id="grid" class="grid"></div>
+  </div>
+</body>
+</html>
